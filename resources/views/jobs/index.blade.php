@@ -1,0 +1,48 @@
+<x-layout>
+
+  <x-breadcrumbs class="mb-4"
+  :links="['Jobs' => route('jobs.index')]" />
+
+  <x-card class="mb-4 text-sm" x-data=" ">
+<form x-ref="filters" action="{{ route('jobs.index') }}" method="GET"> 
+  <div class=" mb-4 grid grid-cols-2 gap-4">
+    <div>
+      <div class="mb-1 font-semibold">Search</div>
+      <x-text-input name="search" form-ref="filters" placeholder="Search for a job" value="{{ request('search') }}" />
+        </div>
+
+
+<div>
+  <div class="mb-1 font-semibold">Salary</div>
+<div class="flex space-x-2">
+  <x-text-input name="minimum_salary" form-ref="filters" placeholder="From" value="{{ request('minimum_salary') }}" />
+  <x-text-input name="maximum_salary" form-ref="filters" placeholder="To" value="{{ request('maximum_salary') }}" />
+</div>
+</div>
+
+<div>
+  <div class="mb-1 font-semibold">Experience</div>
+  <x-radio-group name="experience" :options="App\Models\Job::$experience" />
+</div>
+<div>
+
+  <div class="mb-1 font-semibold">Category</div>
+  <x-radio-group name="category" :options="App\Models\Job::$category" />
+</div>
+    </div>  
+    <x-button type="submit" class="w-full">Search</x-button>
+  </div>
+
+</form>
+</x-card>
+
+    @foreach ($jobs as $job)
+    <x-card class="mb-4"> 
+ <x-job-card :job="$job">
+    <x-link-button :href="route('jobs.show', $job)">
+        View Job
+    </x-link-button>
+ </x-job-card>
+    </x-card>
+    @endforeach
+</x-layout>
